@@ -1,5 +1,11 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react'
-import { loadData, saveData, checkAndUpdateStreak, getQuests, addCustomHabit as storageAddCustomHabit, removeCustomHabit as storageRemoveCustomHabit } from '../lib/storage'
+import {
+  loadData, saveData, checkAndUpdateStreak, getQuests,
+  addCustomHabit as storageAddCustomHabit,
+  removeCustomHabit as storageRemoveCustomHabit,
+  buyItem as storageBuyItem,
+  equipItem as storageEquipItem,
+} from '../lib/storage'
 import { getActionOneLiner } from '../lib/ai'
 
 const AppContext = createContext(null)
@@ -11,10 +17,8 @@ export function AppProvider({ children }) {
   const [narratorLoading, setNarratorLoading] = useState(false)
 
   useEffect(() => {
-    const { streak, isNew } = checkAndUpdateStreak()
-    if (isNew) {
-      refresh()
-    }
+    const { isNew } = checkAndUpdateStreak()
+    if (isNew) refresh()
     getQuests()
     refresh()
   }, [])
@@ -27,6 +31,7 @@ export function AppProvider({ children }) {
     const current = loadData()
     current.profile.totalXP = (current.profile.totalXP || 0) + amount
     current.profile.level = Math.floor(current.profile.totalXP / 500) + 1
+    current.profile.coins = (current.profile.coins || 0) + Math.floor(amount / 5)
     saveData(current)
     setXpAnimation(amount)
     refresh()
@@ -63,6 +68,17 @@ export function AppProvider({ children }) {
     refresh()
   }, [refresh])
 
+  const buyShopItem = useCallback((itemId) => {
+    const success = storageBuyItem(itemId)
+    if (success) refresh()
+    return success
+  }, [refresh])
+
+  const equipCharacterItem = useCallback((type, itemId) => {
+    storageEquipItem(type, itemId)
+    refresh()
+  }, [refresh])
+
   return (
     <AppContext.Provider value={{
       profile: data.profile,
@@ -71,6 +87,9 @@ export function AppProvider({ children }) {
       habits: data.habits,
       customHabits: data.customHabits || [],
       quests: data.quests,
+      coins: data.profile.coins || 0,
+      ownedItems: data.profile.ownedItems || [],
+      equippedItems: data.profile.equippedItems || {},
       refresh,
       awardXP,
       xpAnimation,
@@ -81,6 +100,8 @@ export function AppProvider({ children }) {
       clearNarrator,
       addCustomHabit,
       removeCustomHabit,
+      buyShopItem,
+      equipCharacterItem,
     }}>
       {children}
     </AppContext.Provider>

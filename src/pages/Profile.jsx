@@ -7,17 +7,17 @@ import PixelAvatar from '../components/PixelAvatar'
 
 const ACHIEVEMENTS = [
   { id: 'first_breath', label: 'First Breath', icon: '🌬️', desc: 'Complete first breathing session' },
-  { id: 'streak_7', label: '7-Day Streak', icon: '🔥', desc: '7 days in a row' },
-  { id: 'mood_master', label: 'Mood Master', icon: '💜', desc: 'Log mood 10 times' },
-  { id: 'habit_hero', label: 'Habit Hero', icon: '⚡', desc: 'Complete all habits in a day' },
-  { id: 'level_5', label: 'Rising Hero', icon: '⭐', desc: 'Reach level 5' },
-  { id: 'level_10', label: 'Legend', icon: '👑', desc: 'Reach level 10' },
+  { id: 'streak_7',     label: '7-Day Streak', icon: '🔥', desc: '7 days in a row' },
+  { id: 'mood_master',  label: 'Mood Master',  icon: '💜', desc: 'Log mood 10 times' },
+  { id: 'habit_hero',   label: 'Habit Hero',   icon: '⚡', desc: 'Complete all habits in a day' },
+  { id: 'level_5',      label: 'Rising Hero',  icon: '⭐', desc: 'Reach level 5' },
+  { id: 'level_10',     label: 'Legend',       icon: '👑', desc: 'Reach level 10' },
 ]
 
 function StatBox({ label, value, color = 'text-white' }) {
   return (
     <GlassCard className="p-3 text-center">
-      <p className={`pixel-text text-[27px] ${color}`}>{value}</p>
+      <p className={`pixel-text text-[24px] ${color}`}>{value}</p>
       <p className="pixel-text text-white/50 text-[9px] mt-1">{label}</p>
     </GlassCard>
   )
@@ -44,22 +44,22 @@ function StreakCalendar({ lastActive, streak }) {
 
 export default function Profile() {
   const navigate = useNavigate()
-  const { profile, refresh } = useApp()
+  const { profile, coins, equippedItems, refresh } = useApp()
   const [editing, setEditing] = useState(false)
   const [name, setName] = useState(profile.name)
   const data = loadData()
 
-  const xpInLevel = profile.totalXP % 500
-  const xpToNext = 500 - xpInLevel
+  const xpInLevel  = profile.totalXP % 500
+  const xpToNext   = 500 - xpInLevel
   const sessionCount = data.breathingSessions?.length || 0
-  const moodCount = data.moodLogs?.length || 0
+  const moodCount    = data.moodLogs?.length || 0
 
   const unlockedAchievements = new Set([
-    ...(sessionCount > 0 ? ['first_breath'] : []),
-    ...(profile.streak >= 7 ? ['streak_7'] : []),
-    ...(moodCount >= 10 ? ['mood_master'] : []),
-    ...(profile.level >= 5 ? ['level_5'] : []),
-    ...(profile.level >= 10 ? ['level_10'] : []),
+    ...(sessionCount > 0      ? ['first_breath'] : []),
+    ...(profile.streak >= 7   ? ['streak_7']     : []),
+    ...(moodCount >= 10       ? ['mood_master']  : []),
+    ...(profile.level >= 5    ? ['level_5']      : []),
+    ...(profile.level >= 10   ? ['level_10']     : []),
   ])
 
   function saveName() {
@@ -74,6 +74,12 @@ export default function Profile() {
     ? '⭐ EVOLVED'
     : '🌱 BEGINNER'
 
+  const equipment = {
+    hat:       equippedItems?.hat       || null,
+    outfit:    equippedItems?.outfit    || null,
+    accessory: equippedItems?.accessory || null,
+  }
+
   return (
     <div className="relative w-full h-full flex flex-col overflow-hidden"
       style={{ background: 'linear-gradient(135deg, #1e1b4b88, #0f172a)' }}>
@@ -83,9 +89,10 @@ export default function Profile() {
       </button>
 
       <div className="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-4 mt-8">
-        {/* Avatar + name */}
+
+        {/* Avatar + name + XP */}
         <GlassCard className="p-4 flex flex-col items-center gap-3">
-          <PixelAvatar level={profile.level} animate size={96} />
+          <PixelAvatar level={profile.level} animate size={96} equipment={equipment} />
           <span className="pixel-text text-yellow-300 text-[12px]">{evolutionLabel}</span>
 
           {editing ? (
@@ -102,6 +109,21 @@ export default function Profile() {
             </button>
           )}
 
+          {/* Coins + Wardrobe */}
+          <div className="flex items-center gap-3 w-full justify-center">
+            <GlassCard className="px-4 py-2 flex items-center gap-2">
+              <span className="text-lg">🪙</span>
+              <span className="pixel-text text-yellow-300 text-[13px]">{coins}</span>
+              <span className="pixel-text text-white/40 text-[9px]">COINS</span>
+            </GlassCard>
+            <button
+              onClick={() => navigate('/wardrobe')}
+              className="pixel-btn px-4 py-2 text-[11px] text-white"
+              style={{ background: 'rgba(109,40,217,0.4)', borderColor: 'rgba(167,139,250,0.6)' }}>
+              👗 WARDROBE
+            </button>
+          </div>
+
           {/* XP bar */}
           <div className="w-full">
             <div className="flex justify-between mb-1">
@@ -117,9 +139,9 @@ export default function Profile() {
 
         {/* Stats */}
         <div className="grid grid-cols-3 gap-2">
-          <StatBox label="STREAK" value={`🔥${profile.streak}`} color="text-orange-400" />
-          <StatBox label="SESSIONS" value={sessionCount} color="text-blue-400" />
-          <StatBox label="MOOD LOGS" value={moodCount} color="text-purple-400" />
+          <StatBox label="STREAK"    value={`🔥${profile.streak}`} color="text-orange-400" />
+          <StatBox label="SESSIONS"  value={sessionCount}            color="text-blue-400" />
+          <StatBox label="MOOD LOGS" value={moodCount}               color="text-purple-400" />
         </div>
 
         {/* Streak calendar */}
@@ -145,18 +167,21 @@ export default function Profile() {
           </div>
         </GlassCard>
 
-        {/* Avatar evolution guide */}
+        {/* Evolution path */}
         <GlassCard className="p-4">
           <p className="pixel-text text-white/60 text-[11px] mb-3">EVOLUTION PATH</p>
           <div className="flex justify-between items-center">
             {[
-              { label: 'BEGINNER', levels: 'Lv 1-4', color: '#60a5fa' },
-              { label: 'EVOLVED', levels: 'Lv 5-9', color: '#a78bfa' },
-              { label: 'LEGEND', levels: 'Lv 10+', color: '#fbbf24' },
+              { label: 'BEGINNER', levels: 'Lv 1-4',  color: '#60a5fa', minLv: 1  },
+              { label: 'EVOLVED',  levels: 'Lv 5-9',  color: '#a78bfa', minLv: 5  },
+              { label: 'LEGEND',   levels: 'Lv 10+',  color: '#fbbf24', minLv: 10 },
             ].map((stage, i) => (
               <div key={i} className="flex flex-col items-center gap-1">
                 <div className="w-8 h-8 border-2 flex items-center justify-center pixelated"
-                  style={{ borderColor: stage.color, background: profile.level >= (i === 0 ? 1 : i === 1 ? 5 : 10) ? stage.color + '33' : 'transparent' }}>
+                  style={{
+                    borderColor: stage.color,
+                    background: profile.level >= stage.minLv ? stage.color + '33' : 'transparent',
+                  }}>
                   {i === 2 ? '👑' : i === 1 ? '⭐' : '🌱'}
                 </div>
                 <span className="pixel-text text-[8px] text-white/60">{stage.levels}</span>

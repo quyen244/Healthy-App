@@ -124,6 +124,27 @@
   100% { transform: translateY(0);     opacity: 1; }
 }
 
+@keyframes twinkle {
+  0%, 100% { opacity: 0.15; }
+  50%       { opacity: 1; }
+}
+
+@keyframes birdFly {
+  from { transform: translateX(-80px); }
+  to   { transform: translateX(calc(100vw + 80px)); }
+}
+
+@keyframes firefly {
+  0%, 100%  { opacity: 0; }
+  30%, 70%  { opacity: 0.9; }
+  50%       { opacity: 0.3; }
+}
+
+@keyframes waterGlimmer {
+  0%, 100% { opacity: 0.7; }
+  50%      { opacity: 1; }
+}
+
 /* Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;

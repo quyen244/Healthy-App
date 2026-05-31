@@ -63,6 +63,23 @@ export default {
           '0%, 80%, 100%': { transform: 'scale(0)', opacity: '0.3' },
           '40%': { transform: 'scale(1)', opacity: '1' },
         },
+        twinkle: {
+          '0%, 100%': { opacity: '0.15' },
+          '50%': { opacity: '1' },
+        },
+        birdFly: {
+          from: { transform: 'translateX(-80px)' },
+          to: { transform: 'translateX(calc(100vw + 80px))' },
+        },
+        firefly: {
+          '0%, 100%': { opacity: '0' },
+          '30%, 70%': { opacity: '0.9' },
+          '50%': { opacity: '0.3' },
+        },
+        waterGlimmer: {
+          '0%, 100%': { opacity: '0.7' },
+          '50%': { opacity: '1' },
+        },
       },
       animation: {
         float: 'float 3s ease-in-out infinite',
@@ -76,6 +93,10 @@ export default {
         idle: 'idle 2s steps(2) infinite',
         'narrator-slide': 'narratorSlide 0.3s ease-out forwards',
         'dot-pulse': 'dotPulse 1.2s ease-in-out infinite',
+        twinkle: 'twinkle 2.5s ease-in-out infinite',
+        'bird-fly': 'birdFly 14s linear infinite',
+        firefly: 'firefly 3s ease-in-out infinite',
+        'water-shimmer': 'waterGlimmer 2s ease-in-out infinite',
       },
       backdropBlur: {
         glass: '12px',

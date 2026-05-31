@@ -9,6 +9,9 @@ const DEFAULT_STATE = {
     lastActive: null,
     avatarStyle: 'default',
     achievements: [],
+    coins: 0,
+    ownedItems: [],
+    equippedItems: {},
   },
   breathingSessions: [],
   moodLogs: [],
@@ -20,6 +23,21 @@ const DEFAULT_STATE = {
     lastReset: null,
   },
 }
+
+export const SHOP_ITEMS = [
+  { id: 'hat_flower',   name: 'Flower Crown', icon: '🌸', type: 'hat',       price: 50,  color: '#fb7185', desc: 'Blooms with positivity' },
+  { id: 'hat_golden',   name: 'Golden Crown', icon: '👑', type: 'hat',       price: 100, color: '#fbbf24', desc: 'For legendary heroes' },
+  { id: 'hat_wizard',   name: 'Wizard Hat',   icon: '🎩', type: 'hat',       price: 120, color: '#7c3aed', desc: 'Ancient arcane wisdom' },
+  { id: 'hat_helmet',   name: 'Knight Helm',  icon: '⛑️', type: 'hat',       price: 80,  color: '#94a3b8', desc: 'Forged in battle' },
+  { id: 'outfit_knight',name: 'Knight Armor', icon: '⚔️', type: 'outfit',    price: 150, color: '#64748b', desc: 'Clad in steel' },
+  { id: 'outfit_wizard',name: 'Wizard Robe',  icon: '🧙', type: 'outfit',    price: 130, color: '#7c3aed', desc: 'Enchanted by the stars' },
+  { id: 'outfit_forest',name: 'Forest Cloak', icon: '🌿', type: 'outfit',    price: 100, color: '#4ade80', desc: 'One with nature' },
+  { id: 'outfit_sunset',name: 'Sunset Robe',  icon: '🌅', type: 'outfit',    price: 110, color: '#fb923c', desc: 'Woven from twilight' },
+  { id: 'acc_staff',    name: 'Magic Staff',  icon: '🪄', type: 'accessory', price: 80,  color: '#a78bfa', desc: 'Channels arcane energy' },
+  { id: 'acc_shield',   name: 'Pixel Shield', icon: '🛡️', type: 'accessory', price: 70,  color: '#60a5fa', desc: 'Ward off negativity' },
+  { id: 'acc_dragon',   name: 'Pet Dragon',   icon: '🐉', type: 'accessory', price: 200, color: '#4ade80', desc: 'An ancient companion' },
+  { id: 'acc_cape',     name: 'Hero Cape',    icon: '🦸', type: 'accessory', price: 90,  color: '#f472b6', desc: 'For the true hero' },
+]
 
 export function loadData() {
   try {
@@ -190,4 +208,29 @@ function generateDailyQuests() {
     { id: 'q7', title: 'Sleep Well', desc: 'Log 8 hours of sleep', xp: 30, icon: '🌙', type: 'sleep', completed: false },
   ]
   return pool.slice(0, 3)
+}
+
+// ─── Shop & Wardrobe ──────────────────────────────────────────────────────────
+
+export function buyItem(itemId) {
+  const item = SHOP_ITEMS.find(i => i.id === itemId)
+  if (!item) return false
+  const data = loadData()
+  if ((data.profile.coins || 0) < item.price) return false
+  if ((data.profile.ownedItems || []).includes(itemId)) return false
+  data.profile.coins -= item.price
+  data.profile.ownedItems = [...(data.profile.ownedItems || []), itemId]
+  saveData(data)
+  return true
+}
+
+export function equipItem(type, itemId) {
+  const data = loadData()
+  if (!data.profile.equippedItems) data.profile.equippedItems = {}
+  if (itemId === null) {
+    delete data.profile.equippedItems[type]
+  } else {
+    data.profile.equippedItems[type] = itemId
+  }
+  saveData(data)
 }
