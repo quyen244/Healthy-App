@@ -22,11 +22,11 @@ function HabitCard({ config, value, onChange }) {
         <div className="flex items-center gap-2">
           <span className="text-xl">{config.icon}</span>
           <div>
-            <p className="pixel-text text-white text-[8px]">{config.label.toUpperCase()}</p>
-            <p className="text-white/50 text-[9px] font-sans">Goal: {config.goal} {config.unit}</p>
+            <p className="pixel-text text-white text-[12px]">{config.label.toUpperCase()}</p>
+            <p className="text-white/50 text-[13px] font-sans">Goal: {config.goal} {config.unit}</p>
           </div>
         </div>
-        {done && <span className="pixel-text text-green-400 text-[8px]">✓ DONE</span>}
+        {done && <span className="pixel-text text-green-400 text-[12px]">✓ DONE</span>}
       </div>
 
       {/* Pixel progress bar */}
@@ -38,17 +38,17 @@ function HabitCard({ config, value, onChange }) {
       </div>
 
       <div className="flex items-center justify-between">
-        <span className="pixel-text text-[8px]" style={{ color: config.color }}>
+        <span className="pixel-text text-[12px]" style={{ color: config.color }}>
           {value}/{config.goal} {config.unit}
         </span>
         <div className="flex gap-2">
           <button
             onClick={() => onChange(Math.max(0, value - config.step))}
-            className="pixel-btn bg-white/10 text-white border-white/30 w-7 h-7 flex items-center justify-center text-xs"
+            className="pixel-btn bg-white/10 text-white border-white/30 w-9 h-9 flex items-center justify-center text-[18px]"
           >−</button>
           <button
             onClick={() => onChange(Math.min(config.goal * 2, value + config.step))}
-            className="pixel-btn text-white border-white/30 w-7 h-7 flex items-center justify-center text-xs"
+            className="pixel-btn text-white border-white/30 w-9 h-9 flex items-center justify-center text-[18px]"
             style={{ background: config.color + '55', borderColor: config.color + '80' }}
           >+</button>
         </div>
@@ -67,7 +67,7 @@ function HabitCard({ config, value, onChange }) {
 
 export default function Habits() {
   const navigate = useNavigate()
-  const { awardXP, refresh } = useApp()
+  const { awardXP, refresh, triggerNarrator } = useApp()
   const [habits, setHabits] = useState(getTodayHabits)
   const [bonusAwarded, setBonusAwarded] = useState(false)
 
@@ -81,6 +81,7 @@ export default function Habits() {
       if (habitQuest) completeQuest(habitQuest.id)
       awardXP(30)
       refresh()
+      triggerNarrator('habits')
     }
   }, [allDone])
 
@@ -106,27 +107,27 @@ export default function Habits() {
       </button>
 
       <div className="mt-10 px-4 text-center">
-        <h1 className="pixel-text text-white text-xs">HABIT TRACKER</h1>
+        <h1 className="pixel-text text-white text-[18px]">HABIT TRACKER</h1>
       </div>
 
       {/* Summary */}
       <div className="px-4 mt-4">
         <GlassCard className="p-3 flex items-center justify-between">
-          <span className="pixel-text text-white text-[8px]">TODAY</span>
+          <span className="pixel-text text-white text-[12px]">TODAY</span>
           <div className="flex gap-1">
             {HABITS_CONFIG.map(h => (
               <div key={h.key} className="w-4 h-4 pixelated border border-white/20"
                 style={{ background: habits[h.key] >= h.goal ? h.color : 'transparent' }} />
             ))}
           </div>
-          <span className="pixel-text text-yellow-300 text-[8px]">{completed}/5</span>
+          <span className="pixel-text text-yellow-300 text-[12px]">{completed}/5</span>
         </GlassCard>
       </div>
 
       {allDone && (
         <div className="mx-4 mt-2">
           <GlassCard className="p-2 text-center bg-green-500/20 border-green-400/40">
-            <p className="pixel-text text-green-400 text-[8px]">🌟 ALL HABITS DONE! +30 XP</p>
+            <p className="pixel-text text-green-400 text-[12px]">🌟 ALL HABITS DONE! +30 XP</p>
           </GlassCard>
         </div>
       )}

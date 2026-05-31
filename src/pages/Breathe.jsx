@@ -43,7 +43,7 @@ const TECHNIQUES = {
 
 export default function Breathe() {
   const navigate = useNavigate()
-  const { profile, awardXP, refresh } = useApp()
+  const { profile, awardXP, refresh, triggerNarrator } = useApp()
   const [selected, setSelected] = useState(null)
   const [running, setRunning] = useState(false)
   const [done, setDone] = useState(false)
@@ -89,6 +89,7 @@ export default function Breathe() {
     if (breathingQuest) completeQuest(breathingQuest.id)
     awardXP(tech.xp)
     refresh()
+    triggerNarrator('breathing')
   }
 
   function startSession() {
@@ -122,19 +123,19 @@ export default function Breathe() {
       </button>
 
       <div className="mt-10 text-center">
-        <h1 className="pixel-text text-white text-xs mb-1">BREATHING ROOM</h1>
+        <h1 className="pixel-text text-white text-[18px] mb-1">BREATHING ROOM</h1>
       </div>
 
       {!selected && (
         <div className="flex-1 flex flex-col items-center justify-center gap-4 px-4 w-full">
-          <p className="pixel-text text-white/60 text-[8px] mb-2">CHOOSE TECHNIQUE</p>
+          <p className="pixel-text text-white/60 text-[12px] mb-2">CHOOSE TECHNIQUE</p>
           {Object.entries(TECHNIQUES).map(([key, t]) => (
             <GlassCard key={key} onClick={() => setSelected(key)} className="w-full max-w-xs p-4 flex justify-between items-center">
               <div>
-                <p className="pixel-text text-white text-[9px]">{t.label}</p>
-                <p className="text-white/60 text-[10px] font-sans mt-1">{t.desc} · {t.cycles} cycles</p>
+                <p className="pixel-text text-white text-[13px]">{t.label}</p>
+                <p className="text-white/60 text-[15px] font-sans mt-1">{t.desc} · {t.cycles} cycles</p>
               </div>
-              <span className="pixel-text text-yellow-300 text-[8px]">+{t.xp}XP</span>
+              <span className="pixel-text text-yellow-300 text-[12px]">+{t.xp}XP</span>
             </GlassCard>
           ))}
         </div>
@@ -156,11 +157,11 @@ export default function Breathe() {
             <div className="relative z-10 text-center">
               {running ? (
                 <>
-                  <p className="pixel-text text-white text-[10px]">{phase?.name}</p>
-                  <p className="pixel-text text-yellow-300 text-3xl mt-2">{countdown}</p>
+                  <p className="pixel-text text-white text-[15px]">{phase?.name}</p>
+                  <p className="pixel-text text-yellow-300 text-[45px] mt-2">{countdown}</p>
                 </>
               ) : (
-                <p className="pixel-text text-white/60 text-[9px]">READY</p>
+                <p className="pixel-text text-white/60 text-[13px]">READY</p>
               )}
             </div>
           </div>
@@ -183,11 +184,11 @@ export default function Breathe() {
           {/* Controls */}
           <div className="flex gap-3">
             {!running && (
-              <button onClick={startSession} className="pixel-btn bg-purple-600 text-white border-purple-300 px-4 py-2 text-[9px]">
+              <button onClick={startSession} className="pixel-btn bg-purple-600 text-white border-purple-300 px-4 py-2 text-[13px]">
                 START
               </button>
             )}
-            <button onClick={() => { reset(); setSelected(null) }} className="pixel-btn bg-white/10 text-white border-white/30 px-4 py-2 text-[9px]">
+            <button onClick={() => { reset(); setSelected(null) }} className="pixel-btn bg-white/10 text-white border-white/30 px-4 py-2 text-[13px]">
               BACK
             </button>
           </div>
@@ -197,15 +198,15 @@ export default function Breathe() {
       {done && (
         <div className="flex-1 flex flex-col items-center justify-center gap-4 px-4">
           <div className="animate-quest-complete text-center">
-            <p className="pixel-text text-green-400 text-sm">SESSION COMPLETE!</p>
-            <p className="pixel-text text-yellow-300 text-[10px] mt-2">+{tech.xp} XP EARNED</p>
+            <p className="pixel-text text-green-400 text-[21px]">SESSION COMPLETE!</p>
+            <p className="pixel-text text-yellow-300 text-[15px] mt-2">+{tech.xp} XP EARNED</p>
           </div>
           <PixelAvatar level={profile.level} animate size={96} />
           <div className="flex gap-3 mt-4">
-            <button onClick={() => { reset(); setSelected(null) }} className="pixel-btn bg-purple-600 text-white border-purple-300 px-3 py-2 text-[8px]">
+            <button onClick={() => { reset(); setSelected(null) }} className="pixel-btn bg-purple-600 text-white border-purple-300 px-3 py-2 text-[12px]">
               AGAIN
             </button>
-            <button onClick={() => navigate('/')} className="pixel-btn bg-white/10 text-white border-white/30 px-3 py-2 text-[8px]">
+            <button onClick={() => navigate('/')} className="pixel-btn bg-white/10 text-white border-white/30 px-3 py-2 text-[12px]">
               HOME
             </button>
           </div>

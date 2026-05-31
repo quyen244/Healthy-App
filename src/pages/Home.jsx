@@ -1,5 +1,8 @@
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
+import { loadData } from '../lib/storage'
+import { getDailyChronicle } from '../lib/ai'
 import GlassCard from '../components/GlassCard'
 import PixelAvatar from '../components/PixelAvatar'
 
@@ -56,6 +59,50 @@ function PixelFlower({ x, color = '#fb7185' }) {
         borderRadius: '50%',
       }} />
     </div>
+  )
+}
+
+function ChronicleScroll() {
+  const [text, setText] = useState(null)
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    getDailyChronicle(loadData()).then(t => {
+      setText(t)
+      setLoading(false)
+    })
+  }, [])
+
+  return (
+    <GlassCard
+      className="p-3 mx-4"
+      style={{ background: 'rgba(120, 80, 10, 0.45)', borderColor: 'rgba(251,191,36,0.35)' }}
+    >
+      <div className="flex items-start gap-2">
+        <span className="text-base flex-shrink-0">📜</span>
+        <div className="flex-1 min-w-0">
+          <p className="pixel-text text-yellow-400 text-[9px] mb-1">TODAY'S CHRONICLE</p>
+          {loading ? (
+            <div className="flex gap-1 items-center h-4">
+              {[0, 0.2, 0.4].map((delay, i) => (
+                <div
+                  key={i}
+                  className="w-1.5 h-1.5 pixelated"
+                  style={{
+                    background: '#fbbf24',
+                    animation: `dotPulse 1.2s ease-in-out ${delay}s infinite`,
+                  }}
+                />
+              ))}
+            </div>
+          ) : (
+            <p className="text-white/90 text-[12px] font-sans leading-relaxed italic">
+              &ldquo;{text}&rdquo;
+            </p>
+          )}
+        </div>
+      </div>
+    </GlassCard>
   )
 }
 
@@ -135,7 +182,7 @@ export default function Home() {
       {/* Greeting */}
       <div className="absolute top-4 left-0 right-0 flex justify-center z-10">
         <GlassCard className="px-4 py-2 text-center">
-          <p className="pixel-text text-white text-[8px]">{greeting}, {profile.name}!</p>
+          <p className="pixel-text text-white text-[12px]">{greeting}, {profile.name}!</p>
         </GlassCard>
       </div>
 
@@ -143,8 +190,13 @@ export default function Home() {
       <div className="absolute z-10 flex flex-col items-center" style={{ bottom: '32%', left: '50%', transform: 'translateX(-50%)' }}>
         <PixelAvatar level={profile.level} animate size={96} />
         <div className="mt-1 glass-card px-2 py-1">
-          <span className="pixel-text text-yellow-300 text-[7px]">★ LV {profile.level}</span>
+          <span className="pixel-text text-yellow-300 text-[11px]">★ LV {profile.level}</span>
         </div>
+      </div>
+
+      {/* Daily Chronicle */}
+      <div className="absolute z-10 left-0 right-0" style={{ bottom: 'calc(8px + 96px + 12px)' }}>
+        <ChronicleScroll />
       </div>
 
       {/* Room cards — scrollable horizontal strip */}
@@ -157,8 +209,8 @@ export default function Home() {
               className={`flex-shrink-0 w-28 p-3 bg-gradient-to-br ${color} flex flex-col items-center gap-2`}
             >
               <span className="text-2xl">{icon}</span>
-              <span className="pixel-text text-white text-[7px] text-center leading-relaxed">{label}</span>
-              <span className="text-white/60 text-[9px] text-center font-sans">{desc}</span>
+              <span className="pixel-text text-white text-[11px] text-center leading-relaxed">{label}</span>
+              <span className="text-white/60 text-[13px] text-center font-sans">{desc}</span>
             </GlassCard>
           ))}
         </div>

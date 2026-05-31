@@ -59,7 +59,7 @@ function MoodHeatmap({ logs }) {
 
 export default function Mood() {
   const navigate = useNavigate()
-  const { awardXP, refresh } = useApp()
+  const { awardXP, refresh, triggerNarrator } = useApp()
   const [score, setScore] = useState(5)
   const [tags, setTags] = useState([])
   const [note, setNote] = useState('')
@@ -79,6 +79,7 @@ export default function Mood() {
     awardXP(20)
     refresh()
     setSubmitted(true)
+    triggerNarrator('mood')
   }
 
   const barWidth = `${(score / 10) * 100}%`
@@ -93,14 +94,14 @@ export default function Mood() {
       </button>
 
       <div className="mt-10 px-4 text-center">
-        <h1 className="pixel-text text-white text-xs">MOOD JOURNAL</h1>
+        <h1 className="pixel-text text-white text-[18px]">MOOD JOURNAL</h1>
       </div>
 
       {/* Tab toggle */}
       <div className="flex gap-2 px-4 mt-4 justify-center">
         {['log', 'history'].map(v => (
           <button key={v} onClick={() => setView(v)}
-            className={`pixel-btn px-3 py-1 text-[8px] border ${view === v ? 'bg-purple-600 text-white border-purple-300' : 'bg-white/10 text-white/60 border-white/20'}`}>
+            className={`pixel-btn px-3 py-1 text-[12px] border ${view === v ? 'bg-purple-600 text-white border-purple-300' : 'bg-white/10 text-white/60 border-white/20'}`}>
             {v.toUpperCase()}
           </button>
         ))}
@@ -111,8 +112,8 @@ export default function Mood() {
           {/* RPG Mood bar */}
           <GlassCard className="p-4">
             <div className="flex justify-between mb-2">
-              <span className="pixel-text text-white text-[8px]">MOOD HP</span>
-              <span className="pixel-text text-[8px]" style={{ color }}>{moodLabel(score)}</span>
+              <span className="pixel-text text-white text-[12px]">MOOD HP</span>
+              <span className="pixel-text text-[12px]" style={{ color }}>{moodLabel(score)}</span>
             </div>
             <div className="mood-bar-track mb-3">
               <div className="mood-bar-fill" style={{ width: barWidth, background: `linear-gradient(90deg, #ef4444, ${color})` }} />
@@ -123,22 +124,22 @@ export default function Mood() {
               className="w-full accent-purple-500 cursor-pointer"
             />
             <div className="flex justify-between mt-1">
-              <span className="pixel-text text-white/40 text-[6px]">1</span>
-              <span className="pixel-text text-white text-[8px]">{score}/10</span>
-              <span className="pixel-text text-white/40 text-[6px]">10</span>
+              <span className="pixel-text text-white/40 text-[9px]">1</span>
+              <span className="pixel-text text-white text-[12px]">{score}/10</span>
+              <span className="pixel-text text-white/40 text-[9px]">10</span>
             </div>
           </GlassCard>
 
           {/* Emoji tags */}
           <GlassCard className="p-4">
-            <p className="pixel-text text-white/60 text-[7px] mb-3">HOW ARE YOU FEELING?</p>
+            <p className="pixel-text text-white/60 text-[11px] mb-3">HOW ARE YOU FEELING?</p>
             <div className="grid grid-cols-3 gap-2">
               {TAGS.map(({ id, label, emoji }) => (
                 <button key={id} onClick={() => toggleTag(id)}
                   className={`flex flex-col items-center gap-1 p-2 border transition-all duration-150
                     ${tags.includes(id) ? 'border-purple-400 bg-purple-500/30' : 'border-white/20 bg-white/5'}`}>
                   <span className="text-xl">{emoji}</span>
-                  <span className="pixel-text text-white text-[6px]">{label.toUpperCase()}</span>
+                  <span className="pixel-text text-white text-[9px]">{label.toUpperCase()}</span>
                 </button>
               ))}
             </div>
@@ -146,19 +147,19 @@ export default function Mood() {
 
           {/* Note */}
           <GlassCard className="p-4">
-            <p className="pixel-text text-white/60 text-[7px] mb-2">ADD A NOTE (OPTIONAL)</p>
+            <p className="pixel-text text-white/60 text-[11px] mb-2">ADD A NOTE (OPTIONAL)</p>
             <input
               type="text"
               maxLength={100}
               value={note}
               onChange={e => setNote(e.target.value)}
               placeholder="How was your day?"
-              className="w-full bg-transparent border border-white/30 text-white px-3 py-2 text-xs font-sans outline-none focus:border-purple-400"
+              className="w-full bg-transparent border border-white/30 text-white px-3 py-2 text-[16px] font-sans outline-none focus:border-purple-400"
             />
           </GlassCard>
 
           <button onClick={handleSubmit}
-            className="pixel-btn bg-purple-600 text-white border-purple-300 py-3 text-[9px] w-full">
+            className="pixel-btn bg-purple-600 text-white border-purple-300 py-3 text-[13px] w-full">
             LOG MOOD · +20 XP
           </button>
         </div>
@@ -167,17 +168,17 @@ export default function Mood() {
       {view === 'log' && submitted && (
         <div className="flex-1 flex flex-col items-center justify-center gap-4 px-4">
           <div className="animate-quest-complete text-center">
-            <p className="pixel-text text-green-400 text-sm">LOGGED!</p>
-            <p className="pixel-text text-yellow-300 text-[9px] mt-2">+20 XP EARNED</p>
+            <p className="pixel-text text-green-400 text-[21px]">LOGGED!</p>
+            <p className="pixel-text text-yellow-300 text-[13px] mt-2">+20 XP EARNED</p>
           </div>
           <div className="text-5xl">{TAGS.find(t => tags.includes(t.id))?.emoji || '💜'}</div>
           <div className="flex gap-3 mt-4">
             <button onClick={() => { setSubmitted(false); setTags([]); setNote(''); setScore(5) }}
-              className="pixel-btn bg-purple-600 text-white border-purple-300 px-3 py-2 text-[8px]">
+              className="pixel-btn bg-purple-600 text-white border-purple-300 px-3 py-2 text-[12px]">
               LOG AGAIN
             </button>
             <button onClick={() => navigate('/')}
-              className="pixel-btn bg-white/10 text-white border-white/30 px-3 py-2 text-[8px]">
+              className="pixel-btn bg-white/10 text-white border-white/30 px-3 py-2 text-[12px]">
               HOME
             </button>
           </div>
@@ -187,11 +188,11 @@ export default function Mood() {
       {view === 'history' && (
         <div className="flex-1 overflow-y-auto px-4 py-4 flex flex-col gap-4">
           <GlassCard className="p-4">
-            <p className="pixel-text text-white/60 text-[7px] mb-3">LAST 30 DAYS</p>
+            <p className="pixel-text text-white/60 text-[11px] mb-3">LAST 30 DAYS</p>
             <MoodHeatmap logs={logs} />
             <div className="flex justify-between mt-3">
-              <span className="pixel-text text-white/40 text-[6px]">LOW</span>
-              <span className="pixel-text text-white/40 text-[6px]">HIGH</span>
+              <span className="pixel-text text-white/40 text-[9px]">LOW</span>
+              <span className="pixel-text text-white/40 text-[9px]">HIGH</span>
             </div>
           </GlassCard>
 
@@ -199,17 +200,17 @@ export default function Mood() {
             {logs.slice(-7).reverse().map((log, i) => (
               <GlassCard key={i} className="p-3 flex items-center justify-between">
                 <div>
-                  <span className="pixel-text text-white/60 text-[6px]">{log.date.slice(0, 10)}</span>
-                  <p className="pixel-text mt-1 text-[8px]" style={{ color: moodColor(log.score) }}>
+                  <span className="pixel-text text-white/60 text-[9px]">{log.date.slice(0, 10)}</span>
+                  <p className="pixel-text mt-1 text-[12px]" style={{ color: moodColor(log.score) }}>
                     {moodLabel(log.score)}
                   </p>
-                  {log.note && <p className="text-white/40 text-[9px] font-sans mt-1">{log.note}</p>}
+                  {log.note && <p className="text-white/40 text-[13px] font-sans mt-1">{log.note}</p>}
                 </div>
-                <span className="pixel-text text-white text-sm">{log.score}/10</span>
+                <span className="pixel-text text-white text-[21px]">{log.score}/10</span>
               </GlassCard>
             ))}
             {logs.length === 0 && (
-              <p className="pixel-text text-white/40 text-[8px] text-center mt-8">NO ENTRIES YET</p>
+              <p className="pixel-text text-white/40 text-[12px] text-center mt-8">NO ENTRIES YET</p>
             )}
           </div>
         </div>

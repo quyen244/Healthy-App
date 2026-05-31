@@ -2,6 +2,7 @@ import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { AppProvider } from './context/AppContext'
 import Layout from './components/Layout'
 import XPReward from './components/XPReward'
+import NarratorToast from './components/NarratorToast'
 import { useApp } from './context/AppContext'
 
 import Home from './pages/Home'
@@ -16,6 +17,7 @@ function AppInner() {
   return (
     <>
       {xpAnimation && <XPReward amount={xpAnimation} onDone={clearXPAnimation} />}
+      <NarratorToast />
       <Layout>
         <Routes>
           <Route path="/" element={<Home />} />

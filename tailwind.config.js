@@ -55,6 +55,14 @@ export default {
           '0%, 100%': { transform: 'scaleY(1)' },
           '50%': { transform: 'scaleY(0.97)' },
         },
+        narratorSlide: {
+          '0%': { transform: 'translateY(-20px)', opacity: '0' },
+          '100%': { transform: 'translateY(0)', opacity: '1' },
+        },
+        dotPulse: {
+          '0%, 80%, 100%': { transform: 'scale(0)', opacity: '0.3' },
+          '40%': { transform: 'scale(1)', opacity: '1' },
+        },
       },
       animation: {
         float: 'float 3s ease-in-out infinite',
@@ -66,6 +74,8 @@ export default {
         'cloud-drift': 'cloudDrift 20s linear infinite',
         'quest-complete': 'questComplete 0.5s ease-out forwards',
         idle: 'idle 2s steps(2) infinite',
+        'narrator-slide': 'narratorSlide 0.3s ease-out forwards',
+        'dot-pulse': 'dotPulse 1.2s ease-in-out infinite',
       },
       backdropBlur: {
         glass: '12px',

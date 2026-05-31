@@ -17,8 +17,8 @@ const ACHIEVEMENTS = [
 function StatBox({ label, value, color = 'text-white' }) {
   return (
     <GlassCard className="p-3 text-center">
-      <p className={`pixel-text text-lg ${color}`}>{value}</p>
-      <p className="pixel-text text-white/50 text-[6px] mt-1">{label}</p>
+      <p className={`pixel-text text-[27px] ${color}`}>{value}</p>
+      <p className="pixel-text text-white/50 text-[9px] mt-1">{label}</p>
     </GlassCard>
   )
 }
@@ -86,32 +86,32 @@ export default function Profile() {
         {/* Avatar + name */}
         <GlassCard className="p-4 flex flex-col items-center gap-3">
           <PixelAvatar level={profile.level} animate size={96} />
-          <span className="pixel-text text-yellow-300 text-[8px]">{evolutionLabel}</span>
+          <span className="pixel-text text-yellow-300 text-[12px]">{evolutionLabel}</span>
 
           {editing ? (
             <div className="flex gap-2 items-center">
               <input value={name} onChange={e => setName(e.target.value)} maxLength={16}
-                className="bg-transparent border border-purple-400 text-white px-2 py-1 text-xs font-sans outline-none"
+                className="bg-transparent border border-purple-400 text-white px-2 py-1 text-[16px] font-sans outline-none"
                 autoFocus />
-              <button onClick={saveName} className="pixel-btn bg-purple-600 text-white border-purple-300 px-2 py-1 text-[7px]">SAVE</button>
+              <button onClick={saveName} className="pixel-btn bg-purple-600 text-white border-purple-300 px-2 py-1 text-[11px]">SAVE</button>
             </div>
           ) : (
             <button onClick={() => setEditing(true)} className="flex items-center gap-2">
-              <span className="pixel-text text-white text-[10px]">{profile.name}</span>
-              <span className="text-white/40 text-[9px]">✏️</span>
+              <span className="pixel-text text-white text-[15px]">{profile.name}</span>
+              <span className="text-white/40 text-[13px]">✏️</span>
             </button>
           )}
 
           {/* XP bar */}
           <div className="w-full">
             <div className="flex justify-between mb-1">
-              <span className="pixel-text text-white/60 text-[7px]">LV {profile.level}</span>
-              <span className="pixel-text text-white/60 text-[7px]">{xpToNext} XP to next</span>
+              <span className="pixel-text text-white/60 text-[11px]">LV {profile.level}</span>
+              <span className="pixel-text text-white/60 text-[11px]">{xpToNext} XP to next</span>
             </div>
             <div className="h-4 bg-black/40 border border-white/20">
               <div className="xp-bar h-full transition-all duration-500" style={{ width: `${(xpInLevel / 500) * 100}%` }} />
             </div>
-            <p className="pixel-text text-white/40 text-[6px] mt-1 text-right">{profile.totalXP} total XP</p>
+            <p className="pixel-text text-white/40 text-[9px] mt-1 text-right">{profile.totalXP} total XP</p>
           </div>
         </GlassCard>
 
@@ -124,13 +124,13 @@ export default function Profile() {
 
         {/* Streak calendar */}
         <GlassCard className="p-4">
-          <p className="pixel-text text-white/60 text-[7px] mb-3">ACTIVITY · LAST 30 DAYS</p>
+          <p className="pixel-text text-white/60 text-[11px] mb-3">ACTIVITY · LAST 30 DAYS</p>
           <StreakCalendar lastActive={profile.lastActive} streak={profile.streak} />
         </GlassCard>
 
         {/* Achievements */}
         <GlassCard className="p-4">
-          <p className="pixel-text text-white/60 text-[7px] mb-3">ACHIEVEMENTS</p>
+          <p className="pixel-text text-white/60 text-[11px] mb-3">ACHIEVEMENTS</p>
           <div className="grid grid-cols-3 gap-2">
             {ACHIEVEMENTS.map(a => {
               const unlocked = unlockedAchievements.has(a.id)
@@ -138,7 +138,7 @@ export default function Profile() {
                 <div key={a.id} className={`flex flex-col items-center gap-1 p-2 border transition-all
                   ${unlocked ? 'border-yellow-400/50 bg-yellow-500/10' : 'border-white/10 opacity-40'}`}>
                   <span className="text-xl" style={{ filter: unlocked ? 'none' : 'grayscale(1)' }}>{a.icon}</span>
-                  <span className="pixel-text text-white text-[5px] text-center leading-tight">{a.label}</span>
+                  <span className="pixel-text text-white text-[8px] text-center leading-tight">{a.label}</span>
                 </div>
               )
             })}
@@ -147,7 +147,7 @@ export default function Profile() {
 
         {/* Avatar evolution guide */}
         <GlassCard className="p-4">
-          <p className="pixel-text text-white/60 text-[7px] mb-3">EVOLUTION PATH</p>
+          <p className="pixel-text text-white/60 text-[11px] mb-3">EVOLUTION PATH</p>
           <div className="flex justify-between items-center">
             {[
               { label: 'BEGINNER', levels: 'Lv 1-4', color: '#60a5fa' },
@@ -159,8 +159,8 @@ export default function Profile() {
                   style={{ borderColor: stage.color, background: profile.level >= (i === 0 ? 1 : i === 1 ? 5 : 10) ? stage.color + '33' : 'transparent' }}>
                   {i === 2 ? '👑' : i === 1 ? '⭐' : '🌱'}
                 </div>
-                <span className="pixel-text text-[5px] text-white/60">{stage.levels}</span>
-                <span className="pixel-text text-[5px]" style={{ color: stage.color }}>{stage.label}</span>
+                <span className="pixel-text text-[8px] text-white/60">{stage.levels}</span>
+                <span className="pixel-text text-[8px]" style={{ color: stage.color }}>{stage.label}</span>
               </div>
             ))}
           </div>
