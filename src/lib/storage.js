@@ -13,6 +13,7 @@ const DEFAULT_STATE = {
   breathingSessions: [],
   moodLogs: [],
   habits: {},
+  customHabits: [],
   quests: {
     daily: [],
     weekly: null,
@@ -126,6 +127,27 @@ export function checkAndUpdateStreak() {
   data.profile.lastActive = today
   saveData(data)
   return { streak: data.profile.streak, isNew: true }
+}
+
+export function getCustomHabits() {
+  const data = loadData()
+  return data.customHabits || []
+}
+
+export function addCustomHabit(habit) {
+  const data = loadData()
+  if (!data.customHabits) data.customHabits = []
+  const key = `custom_${Date.now()}`
+  const newHabit = { key, ...habit }
+  data.customHabits.push(newHabit)
+  saveData(data)
+  return newHabit
+}
+
+export function removeCustomHabit(key) {
+  const data = loadData()
+  data.customHabits = (data.customHabits || []).filter(h => h.key !== key)
+  saveData(data)
 }
 
 export function todayKey() {

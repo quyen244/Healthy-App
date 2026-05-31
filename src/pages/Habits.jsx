@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
-import { getTodayHabits, updateHabit, getHabitHistory, completeQuest, getQuests } from '../lib/storage'
+import { getTodayHabits, updateHabit, completeQuest, getQuests } from '../lib/storage'
 import GlassCard from '../components/GlassCard'
 
 const HABITS_CONFIG = [
@@ -67,7 +67,7 @@ function HabitCard({ config, value, onChange }) {
 
 export default function Habits() {
   const navigate = useNavigate()
-  const { awardXP, refresh, triggerNarrator } = useApp()
+  const { awardXP, refresh, triggerNarrator, customHabits, removeCustomHabit } = useApp()
   const [habits, setHabits] = useState(getTodayHabits)
   const [bonusAwarded, setBonusAwarded] = useState(false)
 
@@ -141,6 +141,38 @@ export default function Habits() {
             onChange={val => handleChange(config.key, val)}
           />
         ))}
+
+        {customHabits.length > 0 && (
+          <>
+            <div className="flex items-center gap-2 mt-1">
+              <span className="pixel-text text-cyan-400 text-[11px]">⚒️ CUSTOM HABITS</span>
+              <div className="flex-1 h-px bg-white/20" />
+            </div>
+            {customHabits.map(config => (
+              <div key={config.key} className="relative">
+                <HabitCard
+                  config={config}
+                  value={habits[config.key] || 0}
+                  onChange={val => handleChange(config.key, val)}
+                />
+                <button
+                  onClick={() => removeCustomHabit(config.key)}
+                  className="absolute top-2 right-2 pixel-text text-white/30 hover:text-red-400 text-[11px] leading-none"
+                >
+                  ✕
+                </button>
+              </div>
+            ))}
+          </>
+        )}
+
+        <button
+          onClick={() => navigate('/habit-forge')}
+          className="pixel-btn w-full py-3 text-[12px] mt-1"
+          style={{ background: 'rgba(120,80,10,0.35)', borderColor: 'rgba(251,191,36,0.4)', color: '#fde68a' }}
+        >
+          ⚒️ FORGE NEW HABIT
+        </button>
       </div>
     </div>
   )

@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { useApp } from '../context/AppContext'
+import AIDots from './AIDots'
 
 export default function NarratorToast() {
   const { narratorMessage, narratorLoading, clearNarrator } = useApp()
@@ -23,18 +24,7 @@ export default function NarratorToast() {
           <div className="flex-1 min-w-0">
             <p className="pixel-text text-yellow-400 text-[9px] mb-1 tracking-wide">THE NARRATOR SPEAKS:</p>
             {narratorLoading ? (
-              <div className="flex gap-1 items-center h-5">
-                {[0, 0.2, 0.4].map((delay, i) => (
-                  <div
-                    key={i}
-                    className="w-2 h-2 rounded-none pixelated"
-                    style={{
-                      background: '#fbbf24',
-                      animation: `dotPulse 1.2s ease-in-out ${delay}s infinite`,
-                    }}
-                  />
-                ))}
-              </div>
+              <AIDots className="h-5" />
             ) : (
               <p className="text-white/95 text-[13px] font-sans leading-relaxed italic">
                 &ldquo;{narratorMessage}&rdquo;

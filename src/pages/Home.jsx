@@ -1,10 +1,8 @@
-import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useApp } from '../context/AppContext'
-import { loadData } from '../lib/storage'
-import { getDailyChronicle } from '../lib/ai'
 import GlassCard from '../components/GlassCard'
 import PixelAvatar from '../components/PixelAvatar'
+import ChronicleScroll from '../components/ChronicleScroll'
 
 const ROOMS = [
   { path: '/breathe', icon: '🌬️', label: 'BREATHE', desc: 'Breathing exercises', color: 'from-blue-500/30 to-cyan-500/30' },
@@ -59,50 +57,6 @@ function PixelFlower({ x, color = '#fb7185' }) {
         borderRadius: '50%',
       }} />
     </div>
-  )
-}
-
-function ChronicleScroll() {
-  const [text, setText] = useState(null)
-  const [loading, setLoading] = useState(true)
-
-  useEffect(() => {
-    getDailyChronicle(loadData()).then(t => {
-      setText(t)
-      setLoading(false)
-    })
-  }, [])
-
-  return (
-    <GlassCard
-      className="p-3 mx-4"
-      style={{ background: 'rgba(120, 80, 10, 0.45)', borderColor: 'rgba(251,191,36,0.35)' }}
-    >
-      <div className="flex items-start gap-2">
-        <span className="text-base flex-shrink-0">📜</span>
-        <div className="flex-1 min-w-0">
-          <p className="pixel-text text-yellow-400 text-[9px] mb-1">TODAY'S CHRONICLE</p>
-          {loading ? (
-            <div className="flex gap-1 items-center h-4">
-              {[0, 0.2, 0.4].map((delay, i) => (
-                <div
-                  key={i}
-                  className="w-1.5 h-1.5 pixelated"
-                  style={{
-                    background: '#fbbf24',
-                    animation: `dotPulse 1.2s ease-in-out ${delay}s infinite`,
-                  }}
-                />
-              ))}
-            </div>
-          ) : (
-            <p className="text-white/90 text-[12px] font-sans leading-relaxed italic">
-              &ldquo;{text}&rdquo;
-            </p>
-          )}
-        </div>
-      </div>
-    </GlassCard>
   )
 }
 

@@ -11,6 +11,7 @@ import Mood from './pages/Mood'
 import Quests from './pages/Quests'
 import Habits from './pages/Habits'
 import Profile from './pages/Profile'
+import HabitForge from './pages/HabitForge'
 
 function AppInner() {
   const { xpAnimation, clearXPAnimation } = useApp()
@@ -26,6 +27,7 @@ function AppInner() {
           <Route path="/quests" element={<Quests />} />
           <Route path="/habits" element={<Habits />} />
           <Route path="/profile" element={<Profile />} />
+          <Route path="/habit-forge" element={<HabitForge />} />
         </Routes>
       </Layout>
     </>

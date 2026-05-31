@@ -4,6 +4,7 @@ import { useApp } from '../context/AppContext'
 import { getQuests, completeQuest, loadData } from '../lib/storage'
 import { generateAIQuest, completeAIQuest } from '../lib/ai'
 import GlassCard from '../components/GlassCard'
+import AIDots from '../components/AIDots'
 
 function QuestCard({ quest, onComplete }) {
   const [showAnim, setShowAnim] = useState(false)
@@ -153,11 +154,7 @@ export default function Quests() {
               <span className="text-2xl animate-float">🤖</span>
               <div>
                 <p className="pixel-text text-cyan-300 text-[12px]">THE AI PONDERS...</p>
-                <div className="flex gap-1 mt-2">
-                  {[0, 0.2, 0.4].map((delay, i) => (
-                    <div key={i} className="w-2 h-2 pixelated" style={{ background: '#67e8f9', animation: `dotPulse 1.2s ease-in-out ${delay}s infinite` }} />
-                  ))}
-                </div>
+                <AIDots color="#67e8f9" className="mt-2" />
               </div>
             </div>
           </GlassCard>

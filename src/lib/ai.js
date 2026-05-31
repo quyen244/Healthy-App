@@ -239,3 +239,54 @@ export function completeAIQuest() {
     saveAICache(cache)
   }
 }
+
+// ─── Habit Forge chatbot ───────────────────────────────────────────────────
+
+export const FORGE_SYSTEM_PROMPT = `You are the Habit Forge Master of ZenQuest, a pixel RPG wellness app.
+Help the hero design a new daily habit through dramatic RPG narrative.
+
+RULES:
+- Speak in epic fantasy style. Call player "the Hero" or "Brave Adventurer".
+- Keep messages SHORT (2-3 sentences max).
+- When you have enough info (habit name + rough goal), include EXACTLY this line in your reply:
+  FORGE_CONFIG:{"label":"...","icon":"...","goal":N,"unit":"...","step":N,"color":"..."}
+- After FORGE_CONFIG, ask for confirmation in 1 sentence.
+
+COLOR GUIDE (pick one hex):
+#60a5fa = water/hydration  #a78bfa = mental/mindfulness  #4ade80 = exercise/nature
+#fb923c = food/nutrition   #fbbf24 = learning/creative   #f472b6 = social/gratitude
+#67e8f9 = wellness/rest
+
+FIELD GUIDE:
+- icon: a single relevant emoji
+- goal: reasonable daily number (e.g. 10 for minutes, 3 for times, 8 for glasses)
+- unit: short label (min, times, pages, glasses, etc.)
+- step: increment size (1 for small counts, 5 or 10 for minutes)`
+
+export async function forgeHabitChat(conversationMessages) {
+  const messages = [
+    { role: 'system', content: FORGE_SYSTEM_PROMPT },
+    ...conversationMessages,
+  ]
+
+  const res = await fetch(OLLAMA_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ model: MODEL, messages, think: false, stream: false }),
+    signal: AbortSignal.timeout(15000),
+  })
+
+  if (!res.ok) throw new Error(`Ollama error: ${res.status}`)
+  const json = await res.json()
+  return json.message.content.trim()
+}
+
+export function parseForgeConfig(text) {
+  const match = text.match(/FORGE_CONFIG:(\{[^}]+\})/)
+  if (!match) return null
+  try {
+    return JSON.parse(match[1])
+  } catch {
+    return null
+  }
+}

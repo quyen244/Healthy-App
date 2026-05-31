@@ -1,5 +1,5 @@
 import { createContext, useContext, useState, useEffect, useCallback } from 'react'
-import { loadData, saveData, checkAndUpdateStreak, getQuests } from '../lib/storage'
+import { loadData, saveData, checkAndUpdateStreak, getQuests, addCustomHabit as storageAddCustomHabit, removeCustomHabit as storageRemoveCustomHabit } from '../lib/storage'
 import { getActionOneLiner } from '../lib/ai'
 
 const AppContext = createContext(null)
@@ -53,12 +53,23 @@ export function AppProvider({ children }) {
     setNarratorLoading(false)
   }, [])
 
+  const addCustomHabit = useCallback((habit) => {
+    storageAddCustomHabit(habit)
+    refresh()
+  }, [refresh])
+
+  const removeCustomHabit = useCallback((key) => {
+    storageRemoveCustomHabit(key)
+    refresh()
+  }, [refresh])
+
   return (
     <AppContext.Provider value={{
       profile: data.profile,
       breathingSessions: data.breathingSessions,
       moodLogs: data.moodLogs,
       habits: data.habits,
+      customHabits: data.customHabits || [],
       quests: data.quests,
       refresh,
       awardXP,
@@ -68,6 +79,8 @@ export function AppProvider({ children }) {
       narratorLoading,
       triggerNarrator,
       clearNarrator,
+      addCustomHabit,
+      removeCustomHabit,
     }}>
       {children}
     </AppContext.Provider>
