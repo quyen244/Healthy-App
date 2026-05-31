@@ -1,4 +1,4 @@
-const OLLAMA_URL = 'http://localhost:11434/v1/chat/completions'
+const OLLAMA_URL = 'http://localhost:11434/v1/chat' 
 const MODEL = 'qwen3.5:4b'
 const AI_CACHE_KEY = 'zenquest_ai_cache'
 
@@ -69,26 +69,31 @@ export function buildDataSummary(data) {
   }
 }
 
-async function callOllama(userPrompt) {
+export async function callOllama(userPrompt) {
   const res = await fetch(OLLAMA_URL, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    headers: {
+      'Content-Type': 'application/json'
+    },
     body: JSON.stringify({
       model: MODEL,
       messages: [
         { role: 'system', content: SYSTEM_PROMPT },
-        { role: 'user', content: userPrompt },
+        { role: 'user', content: userPrompt }
       ],
-      temperature: 0.9,
-      max_tokens: 120,
-      stream: false,
-      think: false
+      think: false,
+      stream: false
     }),
-    signal: AbortSignal.timeout(12000),
+    signal: AbortSignal.timeout(12000)
   })
-  if (!res.ok) throw new Error(`Ollama error: ${res.status}`)
+
+  if (!res.ok) {
+    throw new Error(`Ollama error: ${res.status}`)
+  }
+
   const json = await res.json()
-  return json.choices[0].message.content.trim()
+
+  return json.message.content.trim()
 }
 
 const FALLBACKS = {
