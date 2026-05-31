@@ -179,11 +179,14 @@ export default function Home() {
       <PixelFlower x="70%" color="#c084fc" />
       <PixelFlower x="75%" color="#67e8f9" />
 
-      {/* Greeting */}
-      <div className="absolute top-4 left-0 right-0 flex justify-center z-10">
-        <GlassCard className="px-4 py-2 text-center">
-          <p className="pixel-text text-white text-[12px]">{greeting}, {profile.name}!</p>
-        </GlassCard>
+      {/* Greeting + Chronicle — stacked in sky */}
+      <div className="absolute top-4 left-3 right-3 z-10 flex flex-col gap-2">
+        <div className="flex justify-center">
+          <GlassCard className="px-4 py-2 text-center">
+            <p className="pixel-text text-white text-[12px]">{greeting}, {profile.name}!</p>
+          </GlassCard>
+        </div>
+        <ChronicleScroll />
       </div>
 
       {/* Avatar — center of world */}
@@ -192,11 +195,6 @@ export default function Home() {
         <div className="mt-1 glass-card px-2 py-1">
           <span className="pixel-text text-yellow-300 text-[11px]">★ LV {profile.level}</span>
         </div>
-      </div>
-
-      {/* Daily Chronicle */}
-      <div className="absolute z-10 left-0 right-0" style={{ bottom: 'calc(8px + 96px + 12px)' }}>
-        <ChronicleScroll />
       </div>
 
       {/* Room cards — scrollable horizontal strip */}

@@ -1,4 +1,4 @@
-const OLLAMA_URL = 'http://localhost:11434/v1/chat' 
+const OLLAMA_URL = 'http://localhost:11434/api/chat' 
 const MODEL = 'qwen3.5:4b'
 const AI_CACHE_KEY = 'zenquest_ai_cache'
 
